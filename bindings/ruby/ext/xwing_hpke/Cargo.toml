@@ -1,0 +1,16 @@
+[package]
+name = "xwing-hpke-ruby"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+xwing-hpke.workspace = true
+magnus.workspace = true
+rb-sys.workspace = true
+zeroize.workspace = true

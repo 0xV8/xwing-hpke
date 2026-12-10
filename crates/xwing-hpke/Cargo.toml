@@ -1,0 +1,30 @@
+[package]
+name = "xwing-hpke"
+description = "Post-quantum hybrid encryption: X-Wing (X25519 + ML-KEM-768) in HPKE (RFC 9180): envelopes, key rotation, field encryption and an encrypted HTTP protocol. Source-available."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+keywords.workspace = true
+categories.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = false
+
+[dependencies]
+hpke-rs.workspace = true
+hpke-rs-libcrux.workspace = true
+libcrux-kem.workspace = true
+libcrux-ml-kem.workspace = true
+chacha20poly1305.workspace = true
+hkdf.workspace = true
+sha2.workspace = true
+zeroize.workspace = true
+getrandom.workspace = true
+base64ct.workspace = true
+
+[dev-dependencies]
+hpke.workspace = true
+proptest.workspace = true
+hex.workspace = true
+serde_json.workspace = true

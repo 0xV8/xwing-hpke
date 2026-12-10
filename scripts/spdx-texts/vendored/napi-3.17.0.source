@@ -1,0 +1,1 @@
+https://raw.githubusercontent.com/napi-rs/napi-rs/3aec61ffbbb72d9da45dbd2a7b84dfb8aef3836b/LICENSE (commit 3aec61ffbbb72d9da45dbd2a7b84dfb8aef3836b; the repository-root LICENSE, because crates/napi has none; from the crate's .cargo_vcs_info.json)

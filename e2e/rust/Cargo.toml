@@ -1,0 +1,35 @@
+# Own workspace: deliberately NOT a member of the repository workspace.
+[workspace]
+members = ["."]
+
+[package]
+name = "pqe-e2e-rust"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# The unpacked `cargo package` output, exactly what crates.io would serve (run.sh fills it).
+xwing-hpke = { path = "../.artifacts/crates/xwing-hpke" }
+axum = { version = "0.8", default-features = false, features = ["tokio", "http1"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde_json = { version = "1", features = ["unbounded_depth"] }
+serde = "1"
+
+[[bin]]
+name = "rust-axum-server"
+path = "src/bin/server.rs"
+
+[[bin]]
+name = "rust-reqwest-client"
+path = "src/bin/client.rs"
+
+[[bin]]
+name = "rust-rusqlite-db"
+path = "src/bin/db.rs"
+
+[[bin]]
+name = "rust-plain"
+path = "src/bin/plain.rs"

@@ -1,0 +1,7 @@
+# Copied from the repository root LICENSE and THIRD_PARTY_NOTICES at build time (scripts/prepare-license.sh).
+/LICENSE
+/THIRD_PARTY_NOTICES
+/python/xwing_hpke/*.so
+/python/xwing_hpke/*.pyd
+/.venv/
+/dist/

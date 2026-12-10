@@ -1,0 +1,171 @@
+{
+  "name": "xwing-hpke",
+  "version": "0.1.0",
+  "description": "Post-quantum hybrid encryption for Node.js: X-Wing (X25519 + ML-KEM-768) in HPKE (RFC 9180), with Express, Fastify, Fetch, TypeORM and Drizzle adapters. Source-available.",
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "ml-kem",
+    "ml-kem-768",
+    "kyber",
+    "x-wing",
+    "xwing",
+    "hpke",
+    "rfc9180",
+    "x25519",
+    "hybrid-encryption",
+    "quantum-safe",
+    "encryption",
+    "express",
+    "fastify",
+    "typeorm",
+    "drizzle"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xV8/xwing-hpke.git",
+    "directory": "bindings/node"
+  },
+  "homepage": "https://github.com/0xV8/xwing-hpke",
+  "bugs": {
+    "url": "https://github.com/0xV8/xwing-hpke/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./express": {
+      "import": {
+        "types": "./dist/esm/express.d.ts",
+        "default": "./dist/esm/express.js"
+      },
+      "require": {
+        "types": "./dist/cjs/express.d.ts",
+        "default": "./dist/cjs/express.js"
+      }
+    },
+    "./fastify": {
+      "import": {
+        "types": "./dist/esm/fastify.d.ts",
+        "default": "./dist/esm/fastify.js"
+      },
+      "require": {
+        "types": "./dist/cjs/fastify.d.ts",
+        "default": "./dist/cjs/fastify.js"
+      }
+    },
+    "./fetch": {
+      "import": {
+        "types": "./dist/esm/fetch.d.ts",
+        "default": "./dist/esm/fetch.js"
+      },
+      "require": {
+        "types": "./dist/cjs/fetch.d.ts",
+        "default": "./dist/cjs/fetch.js"
+      }
+    },
+    "./typeorm": {
+      "import": {
+        "types": "./dist/esm/typeorm.d.ts",
+        "default": "./dist/esm/typeorm.js"
+      },
+      "require": {
+        "types": "./dist/cjs/typeorm.d.ts",
+        "default": "./dist/cjs/typeorm.js"
+      }
+    },
+    "./drizzle": {
+      "import": {
+        "types": "./dist/esm/drizzle.d.ts",
+        "default": "./dist/esm/drizzle.js"
+      },
+      "require": {
+        "types": "./dist/cjs/drizzle.d.ts",
+        "default": "./dist/cjs/drizzle.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "native.cjs",
+    "native.d.cts",
+    "native-binding.d.ts",
+    "xwing-hpke.node",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES"
+  ],
+  "napi": {
+    "binaryName": "xwing-hpke"
+  },
+  "scripts": {
+    "build:native": "../../scripts/release-env.sh napi build --release --dts native-binding.d.ts",
+    "build:native:debug": "napi build --dts native-binding.d.ts",
+    "build:ts": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/post-build.mjs",
+    "build": "npm run build:native && npm run build:ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "prepack": "node scripts/prepack.mjs",
+    "gate:pack": "node scripts/pack-gate.mjs"
+  },
+  "peerDependencies": {
+    "drizzle-orm": "^0.45.0",
+    "express": "^5.0.0",
+    "fastify": "^5.0.0",
+    "typeorm": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "drizzle-orm": {
+      "optional": true
+    },
+    "express": {
+      "optional": true
+    },
+    "fastify": {
+      "optional": true
+    },
+    "typeorm": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@fastify/websocket": "^11.3.8",
+    "@hono/node-server": "^2.1.11",
+    "@napi-rs/cli": "^3.12.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/sql.js": "^1.16.1",
+    "@types/supertest": "^7.2.1",
+    "@types/ws": "^8.18.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.3.0",
+    "fastify": "^5.12.8",
+    "hono": "^5.0.0",
+    "reflect-metadata": "^0.2.2",
+    "sql.js": "^1.17.0",
+    "supertest": "^7.3.2",
+    "typeorm": "^1.1.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "ws": "^8.23.1"
+  }
+}

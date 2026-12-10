@@ -1,0 +1,13 @@
+/vendor/
+/.bundle/
+/tmp/
+/coverage/
+/pkg/
+/LICENSE
+/THIRD_PARTY_NOTICES
+/Gemfile.lock
+*.so
+*.bundle
+/ext/xwing_hpke_gem/
+*.gem
+*.profraw

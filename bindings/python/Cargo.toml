@@ -1,0 +1,17 @@
+[package]
+name = "xwing-hpke-python"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish = false
+description = "Python binding for xwing-hpke (source-available post-quantum hybrid encryption)"
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+xwing-hpke = { workspace = true }
+pyo3 = { workspace = true }
+zeroize = { workspace = true }

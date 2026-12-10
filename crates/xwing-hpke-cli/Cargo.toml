@@ -1,0 +1,25 @@
+[package]
+name = "xwing-hpke-cli"
+description = "Command line tool for xwing-hpke: post-quantum hybrid encryption with X-Wing (X25519 + ML-KEM-768) in HPKE (RFC 9180). Source-available."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+keywords.workspace = true
+categories.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = false
+
+[lib]
+name = "xwing_hpke_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "xwing-hpke"
+path = "src/main.rs"
+
+[dependencies]
+xwing-hpke.workspace = true
+clap.workspace = true
+zeroize.workspace = true

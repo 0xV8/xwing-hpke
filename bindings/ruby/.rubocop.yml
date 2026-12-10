@@ -1,0 +1,59 @@
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - "vendor/**/*"
+    - "tmp/**/*"
+    - "coverage/**/*"
+    - "pkg/**/*"
+
+Layout/LineLength:
+  Max: 140
+  Exclude:
+    - "test/**/*"
+
+Metrics/AbcSize:
+  Max: 30
+  Exclude:
+    - "test/**/*"
+Metrics/MethodLength:
+  Max: 25
+  Exclude:
+    - "test/**/*"
+Metrics/ClassLength:
+  Max: 250
+  Exclude:
+    - "test/**/*"
+Metrics/CyclomaticComplexity:
+  Max: 10
+  Exclude:
+    - "test/**/*"
+Metrics/PerceivedComplexity:
+  Max: 10
+Metrics/ParameterLists:
+  Max: 12
+  CountKeywordArgs: false
+Metrics/BlockLength:
+  Exclude:
+    - "test/**/*"
+    - "Rakefile"
+Metrics/ModuleLength:
+  Exclude:
+    - "test/**/*"
+
+Style/Documentation:
+  Enabled: false
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+Style/FrozenStringLiteralComment:
+  Enabled: true
+Naming/PredicateMethod:
+  Enabled: false
+Naming/VariableNumber:
+  CheckMethodNames: false
+
+# lib/xwing-hpke.rb is named after the gem so that Bundler.require finds it.
+Naming/FileName:
+  Exclude:
+    - "lib/xwing-hpke.rb"
