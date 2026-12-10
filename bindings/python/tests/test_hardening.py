@@ -408,7 +408,8 @@ def test_the_replay_store_is_only_asked_after_authentication(
     store = Recording()
     server = make(replay_store=store)
     sealed = sealed_post(ring)
-    assert server.send("POST", "/echo", sealed.headers, sealed.body[:-1] + b"\x00").status == 400
+    tampered = sealed.body[:-1] + bytes([sealed.body[-1] ^ 0x01])
+    assert server.send("POST", "/echo", sealed.headers, tampered).status == 400
     assert store.calls == []
     stranger = seal_request(SecretKey.generate().public_key, "POST", "/echo", b"x", "text/plain")
     assert server.send("POST", "/echo", stranger.headers, stranger.body).status == 400 and store.calls == []

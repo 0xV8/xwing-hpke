@@ -176,7 +176,7 @@ def test_rejections_are_logged_without_secrets(ring: Keyring, caplog: pytest.Log
     sent, _ = run(make(ring), headers=[(b"content-type", b"text/plain")], body=b"plain")
     assert (status_of(sent), body_of(sent)) == (400, REJECTION_BODY.encode())
     sealed = post(ring)
-    run(make(ring), headers=wrapped_headers(sealed), body=sealed.body[:-1] + b"\x00")
+    run(make(ring), headers=wrapped_headers(sealed), body=sealed.body[:-1] + bytes([sealed.body[-1] ^ 0x01]))
     reasons = " ".join(r.getMessage() for r in caplog.records)
     assert "plaintext_request" in reasons and "decryption_failed" in reasons
     assert all(r.levelno == logging.WARNING for r in caplog.records)
