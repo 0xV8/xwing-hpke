@@ -128,7 +128,7 @@ Bindings wrap the Rust core API ([Contract 01](01-rust-core.md)) and never imple
 - **Options.** Middleware options are validated at construction. A bad option raises `invalid_argument` or a type error; it never fails per request.
 - **ORM.** Encrypted attributes are filtered out of model `inspect`/`repr`/log output wherever the ORM supports it (ActiveRecord `filter_attributes`, and the equivalent elsewhere). An encrypt-only keyring must be able to insert **and update**. Reads with a keyring that lacks the row's secret key always raise `unknown_key`, in every ORM. If an ORM decrypts before it updates (for example TypeORM `save()`), that update also raises `unknown_key`. The README then names the decrypt-free update path (`update()`/`insert()`).
 - **Encodings (Ruby).** Strings are taken as their raw bytes whatever their encoding. Inputs are never transcoded, and the bytes never appear in error messages.
-- **README (required, one per binding).** It covers:
+- **README (required, one per binding; structure, examples and checks in [Contract 09](09-package-readmes.md)).** It covers:
   - quickstart;
   - where the middleware sits in each supported framework's stack, relative to ETag, compression, method-override, sendfile and static-file layers;
   - that `MemoryReplayStore` is per process, so multi-process servers (Puma cluster, gunicorn workers, Node cluster) need a shared store;

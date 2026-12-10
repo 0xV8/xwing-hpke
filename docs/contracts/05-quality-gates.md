@@ -35,7 +35,7 @@ A track is done only when every gate below passes. Run the gates yourself and re
 | Python | `cargo clippy -p xwing-hpke-python -- -D warnings` · `ruff check` · `ruff format --check` · `mypy --strict python/xwing_hpke` · `pytest` with `--cov=xwing_hpke --cov-branch --cov-fail-under=100` · `scripts/build-release.sh` (release wheel builds, remapped and path-checked) · `scripts/gate-package.sh`, which installs the wheel **and** the sdist outside the repo |
 | Node | `cargo clippy -p xwing-hpke-node -- -D warnings` · `tsc --noEmit` (strict) · lint (eslint or biome) · `vitest run --coverage` with 100% thresholds for lines, branches, functions and statements · `npm run build:native` (release `.node`, remapped; `npm pack` re-checks it) · `npm pack --dry-run` · `npm run gate:pack`, which installs the tarball outside the repo. It runs as a separate gate, not inside the unit suite. |
 | Ruby | `cargo clippy -p xwing-hpke-ruby -- -D warnings` · `rubocop` (or `standardrb`) · `rake test` with SimpleCov `minimum_coverage line: 100, branch: 100` · `scripts/gem_gate.sh`, which builds the standalone gem and installs it outside the repo |
-| Repo | `scripts/check-attribution.sh` |
+| Repo | `scripts/check-attribution.sh` · `python3 scripts/check-readme-examples.py` · `python3 -m unittest discover -s scripts/tests` (both after `e2e/run.sh`, which installs the packages it runs the README examples against; [Contract 09](09-package-readmes.md)) |
 
 ## Binding glue coverage (100%, measured)
 
