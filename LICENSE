@@ -1,0 +1,101 @@
+xwing-hpke License 1.0
+
+Copyright (c) 2026 Vipin. All rights reserved.
+
+This is a source-available license. It is not an open-source license: it
+lets everyone use the Software free of charge, but changing the Software
+requires the Licensor's permission.
+
+1. Definitions
+
+   "Licensor" means Vipin, the copyright holder.
+
+   "Software" means xwing-hpke as distributed by the Licensor: its source
+   code, object code, documentation, test vectors and packages (including
+   Rust crates, Python wheels and source distributions, npm packages, Ruby
+   gems and command-line binaries).
+
+   "You" means the individual or legal entity exercising rights under this
+   license, together with any entity it controls, is controlled by, or is
+   under common control with.
+
+   "Modify" means to change, adapt, translate, patch, fork or otherwise
+   create a derivative work of the Software itself.
+
+2. Free use
+
+   Subject to the terms of this license, the Licensor grants You a
+   worldwide, royalty-free, non-exclusive license to:
+
+   (a) use, run and install the Software for any purpose, including
+       commercial purposes;
+
+   (b) copy and redistribute unmodified copies of the Software, on its own
+       or as part of a larger work, such as a dependency of an application,
+       a container image, an installer or a device image; and
+
+   (c) call, link to, import and compile against the Software from Your own
+       software through its public interfaces.
+
+   Your own software that uses the Software through its public interfaces
+   is not a modification of the Software and remains yours. Compiling,
+   packaging, minifying or bundling unmodified Software with standard build
+   tools, and configuring it through its documented options, are not
+   modification.
+
+3. Conditions for redistribution
+
+   Every copy You redistribute must include this license and all copyright
+   and third-party notices, unaltered. Each recipient receives this license
+   directly from the Licensor, under these same terms.
+
+4. Modification requires permission
+
+   You may not Modify the Software, or distribute a Modified version of it,
+   without the Licensor's prior written permission. Permission may be
+   granted, conditioned or refused at the Licensor's discretion, and covers
+   only what it states in writing.
+
+5. Contributions
+
+   Contributions (for example pull requests or patches) are accepted only
+   with the Licensor's permission and under a separate written contributor
+   agreement.
+
+6. Third-party components
+
+   Third-party components included with or used by the Software remain
+   under their own licenses. Nothing in this license limits Your rights
+   under those licenses.
+
+7. Patents
+
+   The Licensor grants You a license, under any patent claims the Licensor
+   can license that are necessarily infringed by the Software as provided,
+   to make the uses permitted in section 2. If You bring a patent claim
+   alleging that the Software infringes a patent, the licenses granted to
+   You under this license end immediately.
+
+8. Names and trademarks
+
+   This license grants no right to use the Licensor's names, logos or
+   trademarks, except to identify the Software truthfully as its origin.
+
+9. Termination
+
+   If You breach this license, Your rights under it end automatically. If
+   You cure the breach within 30 days after receiving notice of it from the
+   Licensor, and it is Your first breach, Your rights are reinstated.
+
+10. No warranty
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+
+11. Limitation of liability
+
+   TO THE EXTENT PERMITTED BY LAW, IN NO EVENT SHALL THE LICENSOR BE LIABLE
+   FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+   CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH
+   THE SOFTWARE OR THE USE OF OR OTHER DEALINGS IN THE SOFTWARE.

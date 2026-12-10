@@ -1,0 +1,9 @@
+# generated at build or pack time
+/LICENSE
+/THIRD_PARTY_NOTICES
+/native-binding.d.ts
+/xwing-hpke.node
+/dist/
+/coverage/
+/node_modules/
+/tmp/

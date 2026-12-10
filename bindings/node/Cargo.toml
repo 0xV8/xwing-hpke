@@ -1,0 +1,19 @@
+[package]
+name = "xwing-hpke-node"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+xwing-hpke = { workspace = true }
+napi = { workspace = true }
+napi-derive = { workspace = true }
+zeroize = { workspace = true }
+
+[build-dependencies]
+napi-build = { workspace = true }

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Rejects commit messages that name the AI assistant or its vendor.
+ai="Cl""aude"
+vendor="Anthrop""ic"
+if grep -qiE "${ai}|${vendor}|🤖"" Generated" "$1"; then
+  echo "commit-msg: AI attribution lines are not allowed in this repository." >&2
+  exit 1
+fi

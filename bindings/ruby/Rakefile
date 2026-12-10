@@ -1,0 +1,25 @@
+# frozen_string_literal: true
+
+require "bundler/gem_tasks"
+require "rake/testtask"
+require "rb_sys/extensiontask"
+
+GEMSPEC = Gem::Specification.load("xwing-hpke.gemspec")
+
+RbSys::ExtensionTask.new("xwing-hpke-ruby", GEMSPEC) do |ext|
+  ext.lib_dir = "lib/xwing_hpke"
+  ext.ext_dir = "ext/xwing_hpke"
+end
+
+Rake::TestTask.new(:test) do |t|
+  t.libs << "test" << "lib"
+  t.test_files = FileList["test/**/test_*.rb"]
+end
+
+desc "Build the gem, install it outside the repo and require every adapter (Contract 06 section 1)"
+task :gem_gate do
+  sh "scripts/gem_gate.sh"
+end
+
+task test: :compile
+task default: :test

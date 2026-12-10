@@ -1,0 +1,114 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "xwing-hpke"
+description = "Post-quantum hybrid encryption for Python: X-Wing (X25519 + ML-KEM-768) in HPKE (RFC 9180), with SQLAlchemy, Django, FastAPI, Flask and httpx adapters. Source-available."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "LicenseRef-xwing-hpke-1.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES"]
+authors = [{ name = "Vipin" }]
+keywords = [
+    "post-quantum",
+    "pqc",
+    "ml-kem",
+    "ml-kem-768",
+    "kyber",
+    "x-wing",
+    "xwing",
+    "hpke",
+    "rfc9180",
+    "x25519",
+    "hybrid-encryption",
+    "quantum-safe",
+    "encryption",
+    "sqlalchemy",
+    "django",
+    "fastapi",
+    "flask",
+    "httpx",
+]
+classifiers = [
+    "License :: Other/Proprietary License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Intended Audience :: Developers",
+    "Topic :: Security",
+    "Topic :: Security :: Cryptography",
+    "Typing :: Typed",
+]
+dynamic = ["version"]
+
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/0xV8/xwing-hpke"
+Repository = "https://github.com/0xV8/xwing-hpke"
+Changelog = "https://github.com/0xV8/xwing-hpke/blob/main/docs/releases/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/0xV8/xwing-hpke/issues"
+
+[project.optional-dependencies]
+sqlalchemy = ["sqlalchemy>=2.0"]
+django = ["django>=4.2"]
+httpx = ["httpx>=0.27"]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "mypy",
+    "ruff",
+    "fastapi",
+    "starlette",
+    "httpx",
+    "uvicorn",
+    "flask",
+    "django",
+    "django-stubs",
+    "sqlalchemy",
+]
+
+[tool.maturin]
+module-name = "xwing_hpke._native"
+python-source = "python"
+features = []
+# The licence goes into the sdist as a file; in a wheel it is already in dist-info/licenses (from
+# `license-files`), so it must not also land at the top of site-packages.
+include = [
+    { path = "LICENSE", format = "sdist" },
+    { path = "THIRD_PARTY_NOTICES", format = "sdist" },
+]
+exclude = ["**/__pycache__/**", "**/*.pyc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["xwing_hpke"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 100
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests name model classes inside functions and read attributes inside pytest.raises blocks.
+"tests/*" = ["N806", "B018"]

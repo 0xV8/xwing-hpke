@@ -1,0 +1,52 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/xwing-hpke",
+    "crates/xwing-hpke-cli",
+    "bindings/python",
+    "bindings/node",
+    "bindings/ruby/ext/xwing_hpke",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license-file = "LICENSE"
+keywords = ["post-quantum", "hpke", "ml-kem", "encryption", "x-wing"]
+categories = ["cryptography"]
+repository = "https://github.com/0xV8/xwing-hpke"
+homepage = "https://github.com/0xV8/xwing-hpke"
+
+[workspace.dependencies]
+xwing-hpke = { path = "crates/xwing-hpke", version = "0.1.0" }
+# Core crypto (see docs/architecture/overview.md, Dependency policy)
+hpke-rs = { version = "0.8.1", features = ["libcrux"] }
+hpke-rs-libcrux = "0.8.1"
+libcrux-kem = "0.0.11"
+libcrux-ml-kem = "0.0.12"
+chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc", "zeroize"] }
+hkdf = "0.13"
+sha2 = "0.11"
+zeroize = "1.9"
+getrandom = "0.4"
+base64ct = { version = "1.8", features = ["alloc"] }
+# CLI
+clap = { version = "4.6", features = ["derive"] }
+# Bindings
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py311"] }
+napi = { version = "3", default-features = false, features = ["napi8"] }
+napi-derive = "3"
+napi-build = "2.7"
+magnus = "0.9"
+rb-sys = "0.9"
+# Dev-only (differential oracle and test tooling)
+hpke = { version = "0.15.2", default-features = false, features = ["x25519", "mlkem", "chacha", "hkdfsha2", "getrandom", "alloc"] }
+proptest = "1.12"
+hex = "0.4"
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
