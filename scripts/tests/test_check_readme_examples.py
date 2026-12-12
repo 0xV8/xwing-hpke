@@ -220,7 +220,7 @@ class LinkRules(CliCase):
     def test_valid_links_pass(self):
         code, out = self.cli(self.link_text(
             self.BASE, self.BASE + "/issues", self.BASE + "/security/advisories/new",
-            self.BASE + "/blob/main/CONTRIBUTING.md", self.BASE + "/tree/main/docs/contracts",
+            self.BASE + "/blob/main/CONTRIBUTING.md", self.BASE + "/tree/main/docs/architecture",
             self.BASE + "/blob/main/README.md#documentation", "https://example.com/x"))
         self.assertEqual(code, 0, out)
 

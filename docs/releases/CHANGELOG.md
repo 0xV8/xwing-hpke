@@ -6,17 +6,17 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## 0.1.0 - 2026-12-13
 
-Initial release, named `xwing-hpke` on every platform ([Contract 08](../contracts/08-naming.md)). 0.1.0 was published to crates.io (`xwing-hpke` and `xwing-hpke-cli`), npm and RubyGems on 2026-12-13. The Python package (PyPI) is not yet published.
+Initial release, named `xwing-hpke` on every platform. 0.1.0 was published to crates.io (`xwing-hpke` and `xwing-hpke-cli`), PyPI, npm and RubyGems on 2026-12-13.
 
 ### Added
 
-- **Core and suite.** The Rust core `xwing-hpke`: X-Wing (X25519 + ML-KEM-768) inside HPKE (RFC 9180) with ChaCha20-Poly1305, `seal`/`open` with associated data and context binding, compact symmetric data keys for database fields, a rotation-aware keyring, and armored text encoding. The bytes are specified in [Contract 00](../contracts/00-wire-format.md), with shared test vectors in `test-vectors/v1.json`.
+- **Core and suite.** The Rust core `xwing-hpke`: X-Wing (X25519 + ML-KEM-768) inside HPKE (RFC 9180) with ChaCha20-Poly1305, `seal`/`open` with associated data and context binding, compact symmetric data keys for database fields, a rotation-aware keyring, and armored text encoding. The bytes are fixed by the wire-format specification, with shared test vectors in `test-vectors/v1.json`.
 - **CLI.** The `xwing-hpke` command (`xwing-hpke-cli`) with `keygen`, `public-key`, `key-id`, `data-key`, `seal`, `open` and `inspect` commands. Keys are never accepted as command-line arguments.
-- **Python binding** (`xwing-hpke` for PyPI, not yet published, abi3, Python 3.11 and later) with adapters for SQLAlchemy, Django, ASGI (FastAPI and Starlette), WSGI (Flask and Django) and an httpx client transport. See the [Python README](../../bindings/python/README.md).
+- **Python binding** (`xwing-hpke` on PyPI, abi3, Python 3.11 and later) with adapters for SQLAlchemy, Django, ASGI (FastAPI and Starlette), WSGI (Flask and Django) and an httpx client transport. See the [Python README](../../bindings/python/README.md).
 - **Node.js binding** (`xwing-hpke` on npm) with adapters for Express, Fastify, Fetch-API handlers (verified with Hono on `@hono/node-server`; Next.js and Bun are not verified in v0.1.0), a fetch client, TypeORM and Drizzle. See the [Node README](../../bindings/node/README.md).
 - **Ruby binding** (`xwing-hpke` gem) with ActiveRecord (`pq_encrypts`), Rack (Rails and Sinatra) and Net::HTTP client adapters. See the [Ruby README](../../bindings/ruby/README.md).
-- **HTTP protocol.** End-to-end encrypted requests and responses with replay protection, bound to the method and target, implemented by the framework adapters above ([Contract 02](../contracts/02-bindings.md)).
-- **Release tooling.** `THIRD_PARTY_NOTICES` and its generator, a version consistency check, and a check that release binaries contain no local build paths ([Contract 07](../contracts/07-release.md)).
+- **HTTP protocol.** End-to-end encrypted requests and responses with replay protection, bound to the method and target, implemented by the framework adapters above.
+- **Release tooling.** `THIRD_PARTY_NOTICES` and its generator, a version consistency check, and a check that release binaries contain no local build paths.
 
 ### Known limitations
 
@@ -35,4 +35,4 @@ Each limitation is stated once here; the linked README explains it.
 - **Unauthenticated 204, 205 and 304 responses.** Only responses with a body have an authenticated status, so an active attacker can replace an exchange with one of these. Clients must not treat them as proof of success. See the [threat model](../architecture/overview.md#threat-model).
 - **HEAD responses.** A HEAD response has no body, so its status is not authenticated either. See the [threat model](../architecture/overview.md#threat-model).
 - **The gem compiles on install.** It needs a Rust toolchain (1.89 or later) and, through rb-sys, libclang. See the [Ruby README](../../bindings/ruby/README.md#install) and [CONTRIBUTING](../../CONTRIBUTING.md#development-environment).
-- **Prebuilt binaries are linux-x64 only.** For v0.1.0 the npm `.node` is built for linux-x64-gnu and the wheel is cp311-abi3 manylinux x86_64. Other platforms need their own build. See the [release checklist](0.1.0-checklist.md).
+- **Prebuilt binaries are linux-x64 only.** For v0.1.0 the npm `.node` is built for linux-x64-gnu and the wheel is cp311-abi3 manylinux x86_64. Other platforms need their own build.

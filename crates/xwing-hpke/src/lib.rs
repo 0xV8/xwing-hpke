@@ -1,5 +1,5 @@
 //! xwing-hpke: post-quantum hybrid encryption (X-Wing = X25519 + ML-KEM-768 inside HPKE,
-//! RFC 9180). The wire format is specified in `docs/contracts/00-wire-format.md`.
+//! RFC 9180). The wire format is pinned by the shared test vectors in the repository's `test-vectors/`.
 //!
 //! All cryptography lives in this crate; language bindings only move bytes.
 

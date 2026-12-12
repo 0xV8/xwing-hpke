@@ -85,6 +85,11 @@ include = [
 ]
 exclude = ["**/__pycache__/**", "**/*.pyc"]
 
+[tool.maturin.sbom]
+# maturin's automatic Rust SBOM (.dist-info/sboms/*.cyclonedx.json) records absolute local build paths
+# (Contract 07 R5). THIRD_PARTY_NOTICES is the dependency record.
+rust = false
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"

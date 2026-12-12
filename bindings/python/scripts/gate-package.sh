@@ -16,6 +16,13 @@ cd "$here"
 python3 "$here/scripts/stage_sdist.py" "$work/stage" >/dev/null
 (cd "$work/stage" && maturin sdist --out "$work/dist" >/dev/null)
 
+# R5 for the sdist: no file in it may carry a build-machine path.
+repo_root="$(cd "$here/../.." && pwd -P)"
+mkdir "$work/sdist-x"
+tar -xzf "$work"/dist/*.tar.gz -C "$work/sdist-x"
+mapfile -d '' sdist_files < <(find "$work/sdist-x" -type f -print0)
+"$repo_root/scripts/check-no-local-paths.sh" "${sdist_files[@]}"
+
 python3 -I "$here/scripts/check_dist.py" "$work/dist"
 
 for kind in wheel sdist; do

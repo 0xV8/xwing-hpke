@@ -9,7 +9,7 @@ xwing-hpke is a post-quantum hybrid encryption library. It uses X-Wing (X25519 +
 | Node.js | `xwing-hpke` on npm | napi-rs v3, Node ≥ 20 |
 | Ruby | `xwing-hpke` gem | magnus + rb-sys, Ruby ≥ 3.3 |
 
-The names on every platform (import names, module and class prefixes, labels, metadata) are fixed by [Contract 08](../contracts/08-naming.md).
+The names on every platform (import names, module and class prefixes, labels, metadata) are fixed by the project's naming rules.
 
 ## Layers
 
@@ -36,9 +36,9 @@ The names on every platform (import names, module and class prefixes, labels, me
 
 Rules:
 
-- Cryptography and every byte format exist only in layer 2, which is specified in [Contract 00](../contracts/00-wire-format.md). Layers 3–4 move bytes and never implement crypto. Interoperability between languages therefore holds by construction, and the shared test vectors (`test-vectors/v1.json`) check it.
+- Cryptography and every byte format exist only in layer 2, which is specified by the wire-format specification and pinned by the shared test vectors in `test-vectors/`. Layers 3–4 move bytes and never implement crypto. Interoperability between languages therefore holds by construction, and the shared test vectors (`test-vectors/v1.json`) check it.
 - Dependencies point downwards only. Adapters depend only on the binding's public API.
-- One source of truth: the wire format lives in Contract 00, error codes in Contract 00 §12, and test vectors in `test-vectors/`. Docs link to these rather than restating them.
+- One source of truth: the wire format, error codes included, is defined once in the core, and the public test vectors in `test-vectors/` pin it for every binding.
 
 ## Repository layout
 
@@ -67,12 +67,12 @@ docs/architecture|contracts|research|releases|archive
 - **Wiping plaintext** held in Python, Node or Ruby memory.
 - **Wiping every copy of a secret.** The core zeroizes its own copies of secrets. Copies made inside dependencies are not wiped: libcrux expanded ML-KEM/X-Wing keys, and hpke-rs key-schedule intermediates. This is tracked as an upstream issue; don't run with core dumps or swap exposed to untrusted parties.
 - **Denial of service.** Anyone holding the public key can create valid requests and fill the in-memory replay store, which returns 503 until entries expire. Use the body-size limits plus your own rate limiting (or a shared replay store with per-client quotas).
-- **HTTP headers and bodyless statuses.** Only the request method, the target and the body are authenticated. Headers are not authenticated; the middleware strips the dangerous ones (Contract 01 A10). The status is authenticated only for responses that have a body. An active attacker can therefore replace any exchange with an unauthenticated 204, 205 or 304. Clients must not treat those as proof that a request succeeded.
+- **HTTP headers and bodyless statuses.** Only the request method, the target and the body are authenticated. Headers are not authenticated; the middleware strips the dangerous ones. The status is authenticated only for responses that have a body. An active attacker can therefore replace any exchange with an unauthenticated 204, 205 or 304. Clients must not treat those as proof that a request succeeded.
 - **Key custody.** The secret key is a 32-byte seed (text form `pqe1sk:…`). Store it in a secret manager or KMS; never commit it.
 
 ## Dependency policy
 
-- **Core:** `hpke-rs`, `hpke-rs-libcrux`, `libcrux-kem`, `libcrux-ml-kem`, `chacha20poly1305`, `hkdf`, `sha2`, `zeroize`, `getrandom`, `base64ct`. Nothing else without an architecture decision recorded in `docs/research/`.
+- **Core:** `hpke-rs`, `hpke-rs-libcrux`, `libcrux-kem`, `libcrux-ml-kem`, `chacha20poly1305`, `hkdf`, `sha2`, `zeroize`, `getrandom`, `base64ct`. Nothing else without an architecture decision recorded by the maintainers.
 - **Licenses allowed for dependencies:** MIT, Apache-2.0, BSD-2/3-Clause, ISC, Unicode-3.0, MPL-2.0 (hpke-rs only; it is unmodified and file-level copyleft). Enforced by `cargo deny`. All of these allow use inside a source-available product.
 
 ## Licensing
@@ -86,4 +86,4 @@ docs/architecture|contracts|research|releases|archive
   - Python: `license = "LicenseRef-xwing-hpke-1.0"` plus the license file, classifier `License :: Other/Proprietary License`.
   - npm: `"license": "SEE LICENSE IN LICENSE"`.
   - Ruby: `spec.license = "LicenseRef-xwing-hpke-1.0"`.
-- Third-party notices: the MIT and Apache-2.0 dependencies require their notices to travel with binaries. The release stage generates `THIRD_PARTY_NOTICES` and includes it in the wheel, the sdist, the npm package and the gem (Contract 07 R3). The crates are exempt: they ship source only.
+- Third-party notices: the MIT and Apache-2.0 dependencies require their notices to travel with binaries. The release stage generates `THIRD_PARTY_NOTICES` and includes it in the wheel, the sdist, the npm package and the gem. The crates are exempt: they ship source only.

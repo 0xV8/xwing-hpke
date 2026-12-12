@@ -1,6 +1,6 @@
 # End-to-end verification
 
-`e2e/run.sh` builds and installs every artifact like a user would, starts real servers on localhost, runs the scenarios of `docs/contracts/06-end-to-end.md` and writes `e2e/.artifacts/report.md`. Exit 0 only if every check passes. `e2e/.artifacts/` (keys, databases, logs, builds) is git-ignored and recreated on every run.
+`e2e/run.sh` builds and installs every artifact like a user would, starts real servers on localhost, runs the cross-language scenarios (every client against every server) and writes `e2e/.artifacts/report.md`. Exit 0 only if every check passes. `e2e/.artifacts/` (keys, databases, logs, builds) is git-ignored and recreated on every run.
 
 ## Programs (each reads keys from `XWING_HPKE_KEYS`)
 

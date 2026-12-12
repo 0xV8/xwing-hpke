@@ -4,16 +4,7 @@ Post-quantum encryption for Python. xwing-hpke uses X-Wing, a hybrid of X25519 a
 
 The encryption is hybrid, so it stays secure if either X25519 or ML-KEM-768 holds. It protects data that someone records today against a quantum computer that exists later ("harvest now, decrypt later").
 
-**Status:** version 0.1.0 is not yet published to PyPI. Until it is, build it from the repository. Do not install a package of this name from PyPI until the release is announced in the repository.
-
-```sh
-git clone https://github.com/0xV8/xwing-hpke && cd xwing-hpke/bindings/python
-pip install "maturin>=1.9,<2"
-scripts/build-release.sh --out wheels
-pip install wheels/xwing_hpke-*.whl "httpx>=0.27" "sqlalchemy>=2.0" "django>=4.2"   # keep the extras you use
-```
-
-The build needs a Rust toolchain (1.89 or later). On a small machine you can set `CARGO_BUILD_JOBS=4` to limit parallel compiler jobs. See [CONTRIBUTING.md](https://github.com/0xV8/xwing-hpke/blob/main/CONTRIBUTING.md) for the toolchains.
+This package is part of xwing-hpke. The source code, the full documentation and the issue tracker are on GitHub at https://github.com/0xV8/xwing-hpke, and this README is also at https://github.com/0xV8/xwing-hpke/blob/main/bindings/python/README.md. Report security problems privately through https://github.com/0xV8/xwing-hpke/security/advisories/new, not in a public issue.
 
 ## Features
 
@@ -25,8 +16,6 @@ The build needs a Rust toolchain (1.89 or later). On a small machine you can set
 
 ## Install
 
-Once 0.1.0 is published, install it from PyPI:
-
 ```sh
 pip install xwing-hpke                              # core, HTTP middleware
 pip install "xwing-hpke[httpx,sqlalchemy,django]"   # add the extras you use
@@ -36,6 +25,17 @@ The extras are `httpx` (httpx 0.27 or later), `sqlalchemy` (SQLAlchemy 2.0 or la
 
 - **Python:** 3.11 or later. One abi3 wheel installs on Python 3.11 and later.
 - **Prebuilt binary:** in 0.1.0, the only prebuilt wheel is `cp311-abi3-manylinux_2_34_x86_64`: Linux x86_64 with glibc 2.34 or newer. Everywhere else, including older glibc (for example Ubuntu 20.04, Debian 11, RHEL 8 and Amazon Linux 2), macOS, Windows, ARM and musl, pip builds from the source distribution. That needs a Rust toolchain (1.89 or later) and `maturin`.
+
+To build from source instead, for example on a platform without the prebuilt wheel, clone the repository and build with maturin:
+
+```sh
+git clone https://github.com/0xV8/xwing-hpke && cd xwing-hpke/bindings/python
+pip install "maturin>=1.9,<2"
+scripts/build-release.sh --out wheels
+pip install wheels/xwing_hpke-*.whl "httpx>=0.27" "sqlalchemy>=2.0" "django>=4.2"   # keep the extras you use
+```
+
+The build needs a Rust toolchain (1.89 or later). On a small machine you can set `CARGO_BUILD_JOBS=4` to limit parallel compiler jobs. See [CONTRIBUTING.md](https://github.com/0xV8/xwing-hpke/blob/main/CONTRIBUTING.md) for the toolchains.
 
 ## Quickstart
 
@@ -187,7 +187,7 @@ Plaintext requests are refused with a plain-text 400 unless their path is in `ex
 
 ### Server
 
-FastAPI and Starlette (ASGI). This is a complete in-process round trip, including the client. It needs `pip install "xwing-hpke[httpx]" fastapi`, which works once 0.1.0 is published (until then, see the status note):
+FastAPI and Starlette (ASGI). This is a complete in-process round trip, including the client. It needs `pip install "xwing-hpke[httpx]" fastapi`:
 
 <!-- check: run -->
 ```python
@@ -234,7 +234,7 @@ async def main():
 asyncio.run(main())
 ```
 
-Flask (WSGI), with the client fetching the public key from the well-known endpoint. It needs `pip install "xwing-hpke[httpx]" flask`, once 0.1.0 is published:
+Flask (WSGI), with the client fetching the public key from the well-known endpoint. It needs `pip install "xwing-hpke[httpx]" flask`:
 
 <!-- check: run -->
 ```python
@@ -275,7 +275,7 @@ with httpx.Client(transport=server, base_url="http://localhost") as plain:
 print("flask round trip ok")
 ```
 
-Django does not use `MIDDLEWARE`. Wrap the WSGI application in `wsgi.py` (`pip install "xwing-hpke[django]"`, once 0.1.0 is published). Only the WSGI wrap is verified end to end with Django. Wrapping `get_asgi_application()` in `asgi.py` uses the same ASGI middleware, but is not verified with Django.
+Django does not use `MIDDLEWARE`. Wrap the WSGI application in `wsgi.py` (`pip install "xwing-hpke[django]"`). Only the WSGI wrap is verified end to end with Django. Wrapping `get_asgi_application()` in `asgi.py` uses the same ASGI middleware, but is not verified with Django.
 
 <!-- check: syntax -->
 ```python
@@ -289,7 +289,7 @@ application = XWingHPKEMiddleware(get_wsgi_application(), keyring=Keyring.from_e
 
 ### Client
 
-Install it with `pip install "xwing-hpke[httpx]"`, once 0.1.0 is published. `XWingHPKETransport` is an httpx transport for both `httpx.Client` and `httpx.AsyncClient`. It wraps another transport (by default a plain `httpx.HTTPTransport` or `AsyncHTTPTransport`), seals every request to the server's public key and opens every response.
+Install it with `pip install "xwing-hpke[httpx]"`. `XWingHPKETransport` is an httpx transport for both `httpx.Client` and `httpx.AsyncClient`. It wraps another transport (by default a plain `httpx.HTTPTransport` or `AsyncHTTPTransport`), seals every request to the server's public key and opens every response.
 
 <!-- check: syntax -->
 ```python
@@ -392,7 +392,7 @@ Run this check against your own Redis before you rely on the store: the second c
 
 Where the keyring comes from: the SQLAlchemy types take `keyring` as the first argument (a `Keyring` or a function that returns one), and otherwise read `XWING_HPKE_KEYS`. The Django fields use `settings.XWING_HPKE_KEYRING` (a `Keyring` or a callable), and otherwise `XWING_HPKE_KEYS`.
 
-SQLAlchemy (`pip install "xwing-hpke[sqlalchemy]"`, once 0.1.0 is published):
+SQLAlchemy (`pip install "xwing-hpke[sqlalchemy]"`):
 
 <!-- check: run -->
 ```python
@@ -434,7 +434,7 @@ assert stored.startswith("pqe1") and "ada@example.com" not in stored
 print("sqlalchemy ok")
 ```
 
-Django (`pip install "xwing-hpke[django]"`, once 0.1.0 is published):
+Django (`pip install "xwing-hpke[django]"`):
 
 <!-- check: run -->
 ```python
@@ -537,4 +537,4 @@ Copyright (c) 2026 Vipin.
 
 ## Development
 
-The Python gate runs `ruff check`, `ruff format --check`, `mypy --strict python/xwing_hpke` and `pytest` with `--cov=xwing_hpke --cov-branch --cov-fail-under=100`. See [CONTRIBUTING.md](https://github.com/0xV8/xwing-hpke/blob/main/CONTRIBUTING.md) and the [quality gates](https://github.com/0xV8/xwing-hpke/blob/main/docs/contracts/05-quality-gates.md).
+The Python gate runs `ruff check`, `ruff format --check`, `mypy --strict python/xwing_hpke` and `pytest` with `--cov=xwing_hpke --cov-branch --cov-fail-under=100`. See [CONTRIBUTING.md](https://github.com/0xV8/xwing-hpke/blob/main/CONTRIBUTING.md).

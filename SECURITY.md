@@ -17,7 +17,7 @@ What xwing-hpke does and does not protect is defined in the [threat model](docs/
 
 Out of scope: vulnerabilities in third-party dependencies that do not affect xwing-hpke's use of them (report those upstream), and misconfiguration such as running without encryption where the documentation says it must be enabled.
 
-The wire format and the cryptographic construction are specified in [Contract 00](docs/contracts/00-wire-format.md).
+The wire format and the cryptographic construction are described in the [architecture overview](docs/architecture/overview.md) and pinned by the shared test vectors in [`test-vectors/`](test-vectors/).
 
 ## Reporting a vulnerability
 

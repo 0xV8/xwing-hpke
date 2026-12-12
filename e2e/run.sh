@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Single entry point for the end-to-end verification (docs/contracts/06-end-to-end.md).
+# Single entry point for the end-to-end verification (installed packages, real servers, every language pair).
 # Generic: all language knowledge lives in e2e/registry/*.sh (see e2e/README.md).
 # Exit 0 only if every check passes. Re-runnable without manual cleanup.
 set -uo pipefail

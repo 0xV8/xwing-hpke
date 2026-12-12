@@ -6,20 +6,19 @@ There is one Rust core and four platforms that use it. The core is built on form
 
 ## Install
 
-Version 0.1.0 is published to crates.io, npm and RubyGems:
+Version 0.1.0 is published to crates.io, PyPI, npm and RubyGems:
 
 ```sh
 cargo add xwing-hpke        # Rust library (crates.io); cargo install xwing-hpke-cli for the xwing-hpke command
+pip install xwing-hpke      # Python (PyPI), then: import xwing_hpke
 npm install xwing-hpke      # Node.js (npm), then: import { Keyring } from "xwing-hpke"
 gem install xwing-hpke      # Ruby (RubyGems), then: require "xwing_hpke"
 ```
 
-The Python package is not yet published to PyPI, so build it from a clone of this repository for now. The [Python README](https://github.com/0xV8/xwing-hpke/blob/main/bindings/python/README.md) has the source-build steps.
-
 | Platform | Package | Status |
 |---|---|---|
 | Rust | `xwing-hpke` crate + `xwing-hpke` CLI | 0.1.0 on [crates.io](https://crates.io/crates/xwing-hpke) |
-| Python | `xwing-hpke` (PyPI): SQLAlchemy, Django, FastAPI/ASGI, Flask/WSGI, httpx | not yet published |
+| Python | `xwing-hpke` (PyPI): SQLAlchemy, Django, FastAPI/ASGI, Flask/WSGI, httpx | 0.1.0 on [PyPI](https://pypi.org/project/xwing-hpke/) |
 | Node.js | `xwing-hpke` (npm): Express, Fastify, Fetch-API (Hono; Next.js and Bun are not verified in v0.1.0), TypeORM, Drizzle | 0.1.0 on [npm](https://www.npmjs.com/package/xwing-hpke) |
 | Ruby | `xwing-hpke` gem: ActiveRecord, Rack (Rails/Sinatra), Net::HTTP | 0.1.0 on [RubyGems](https://rubygems.org/gems/xwing-hpke) |
 
@@ -33,19 +32,13 @@ The Python package is not yet published to PyPI, so build it from a clone of thi
 ## Documentation
 
 - [Architecture and threat model](docs/architecture/overview.md)
-- [Wire format (normative)](docs/contracts/00-wire-format.md)
-- [Rust core and CLI contract](docs/contracts/01-rust-core.md)
-- [Bindings and framework adapters contract](docs/contracts/02-bindings.md)
 - [Python package guide](bindings/python/README.md)
 - [Node.js package guide](bindings/node/README.md)
 - [Ruby package guide](bindings/ruby/README.md)
 - [Security policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](docs/releases/CHANGELOG.md)
-- [Quality gates](docs/contracts/05-quality-gates.md)
-- [End-to-end verification](docs/contracts/06-end-to-end.md)
-- [Naming and discoverability](docs/contracts/08-naming.md)
-- [ADR 0001: algorithm and library selection](docs/research/0001-algorithm-and-library-selection.md)
+- [Shared test vectors](test-vectors/): the interoperability reference
 
 ## License
 

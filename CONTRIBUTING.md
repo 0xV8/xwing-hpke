@@ -13,13 +13,9 @@ Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 ## Read first
 
 - [Architecture and threat model](docs/architecture/overview.md)
-- [Contract 00: wire format (normative)](docs/contracts/00-wire-format.md)
-- [Contract 01: Rust core and CLI](docs/contracts/01-rust-core.md)
-- [Contract 02: bindings and adapters](docs/contracts/02-bindings.md)
-- [Contract 05: quality gates](docs/contracts/05-quality-gates.md): the commands every change must pass
-- [Contract 06: end-to-end verification](docs/contracts/06-end-to-end.md)
-- [Contract 07: release preparation](docs/contracts/07-release.md)
-- [Contract 08: naming and discoverability](docs/contracts/08-naming.md): the project's names on every platform
+
+The maintainers keep the design specifications and the release process internally. The public references are the shared test vectors (`test-vectors/`) and the package READMEs ([Python](bindings/python/README.md), [Node.js](bindings/node/README.md), [Ruby](bindings/ruby/README.md)).
+
 
 ## Workflow: contract first
 
@@ -27,11 +23,11 @@ Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 2. Cryptography and byte formats live only in `crates/xwing-hpke`. Bindings and adapters never re-implement them.
 3. A change to the wire format means a new VERSION or SUITE, plus regenerated `test-vectors/`. Never change an existing suite silently.
 4. Ship tests in the same change as the code.
-5. Run the gates for the tracks you touched ([Contract 05](docs/contracts/05-quality-gates.md)), and `e2e/run.sh` for cross-language changes ([Contract 06](docs/contracts/06-end-to-end.md)).
+5. Run the checks for the tracks you touched (see Coverage below), and `e2e/run.sh` for cross-language changes. The maintainers run the full gate before merging.
 
 ## Coverage
 
-Coverage is 100%, as defined per track in [Contract 05](docs/contracts/05-quality-gates.md). There are no waivers: no skipped tests, no coverage pragmas, no `omit` entries for source files, and no lowered thresholds.
+Coverage is 100% on every track. Run each package's test suite with coverage: `cargo test` and `cargo llvm-cov` for the Rust crates; `ruff check`, `ruff format --check`, `mypy --strict python/xwing_hpke` and `pytest` with `--cov-fail-under=100` in `bindings/python`; `npm test` and `npm run coverage` in `bindings/node`; `bundle exec rake test` in `bindings/ruby`. There are no waivers: no skipped tests, no coverage pragmas, no `omit` entries for source files, and no lowered thresholds.
 
 ## Development environment
 
@@ -70,4 +66,4 @@ No file in the project, and no commit message, may carry attribution to an AI to
 
 ## Release checks
 
-Before a release, follow the [0.1.0 checklist](docs/releases/0.1.0-checklist.md). Notable scripts: `scripts/third-party-notices.py` (regenerate `THIRD_PARTY_NOTICES` after any dependency change), `scripts/check-versions.sh`, and `scripts/check-no-local-paths.sh`.
+Releases are made by the maintainers. Notable scripts: `scripts/third-party-notices.py` (regenerate `THIRD_PARTY_NOTICES` after any dependency change), `scripts/check-versions.sh`, and `scripts/check-no-local-paths.sh`.
