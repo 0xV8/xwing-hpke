@@ -6,21 +6,22 @@ There is one Rust core and four platforms that use it. The core is built on form
 
 ## Install
 
-Version 0.1.0 is in development and is not yet published to the registries. These are the commands for each platform once it is.
+Version 0.1.0 is published to crates.io, npm and RubyGems:
 
 ```sh
 cargo add xwing-hpke        # Rust library (crates.io); cargo install xwing-hpke-cli for the xwing-hpke command
-pip install xwing-hpke      # Python (PyPI), then: import xwing_hpke
 npm install xwing-hpke      # Node.js (npm), then: import { Keyring } from "xwing-hpke"
 gem install xwing-hpke      # Ruby (RubyGems), then: require "xwing_hpke"
 ```
 
+The Python package is not yet published to PyPI, so build it from a clone of this repository for now. The [Python README](https://github.com/0xV8/xwing-hpke/blob/main/bindings/python/README.md) has the source-build steps.
+
 | Platform | Package | Status |
 |---|---|---|
-| Rust | `xwing-hpke` crate + `xwing-hpke` CLI | in development (0.1.0) |
-| Python | `xwing-hpke` (PyPI): SQLAlchemy, Django, FastAPI/ASGI, Flask/WSGI, httpx | in development |
-| Node.js | `xwing-hpke` (npm): Express, Fastify, Fetch-API (Hono; Next.js and Bun are not verified in v0.1.0), TypeORM, Drizzle | in development |
-| Ruby | `xwing-hpke` gem: ActiveRecord, Rack (Rails/Sinatra), Net::HTTP | in development |
+| Rust | `xwing-hpke` crate + `xwing-hpke` CLI | 0.1.0 on [crates.io](https://crates.io/crates/xwing-hpke) |
+| Python | `xwing-hpke` (PyPI): SQLAlchemy, Django, FastAPI/ASGI, Flask/WSGI, httpx | not yet published |
+| Node.js | `xwing-hpke` (npm): Express, Fastify, Fetch-API (Hono; Next.js and Bun are not verified in v0.1.0), TypeORM, Drizzle | 0.1.0 on [npm](https://www.npmjs.com/package/xwing-hpke) |
+| Ruby | `xwing-hpke` gem: ActiveRecord, Rack (Rails/Sinatra), Net::HTTP | 0.1.0 on [RubyGems](https://rubygems.org/gems/xwing-hpke) |
 
 ## What it does
 

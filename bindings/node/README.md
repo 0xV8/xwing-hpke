@@ -4,7 +4,7 @@ Post-quantum encryption for Node.js. It uses X-Wing, a hybrid of X25519 and ML-K
 
 The encryption is hybrid, so it stays secure if either the classical X25519 half or the post-quantum ML-KEM-768 half holds. That protects data that someone records today against a quantum computer built later ("harvest now, decrypt later"). The cryptography and every byte format live in one Rust core. This package only moves bytes between JavaScript and that core.
 
-**Status:** version 0.1.0 is not yet published to npm. Until the release is announced in the repository, build the package from the source (see [Install](https://github.com/0xV8/xwing-hpke/blob/main/bindings/node/README.md#install)) and do not install a package of this name from the registry.
+This package is part of xwing-hpke. The source code, the full documentation and the issue tracker are on GitHub at https://github.com/0xV8/xwing-hpke, and this README is also at https://github.com/0xV8/xwing-hpke/blob/main/bindings/node/README.md. Report security problems privately through https://github.com/0xV8/xwing-hpke/security/advisories/new, not in a public issue.
 
 ## Features
 
@@ -16,8 +16,6 @@ The encryption is hybrid, so it stays secure if either the classical X25519 half
 
 ## Install
 
-Once 0.1.0 is published:
-
 ```sh
 npm install xwing-hpke
 ```
@@ -28,7 +26,7 @@ Requirements:
 - Optional peer dependencies, installed only for the adapters you use: `express` ^5, `fastify` ^5, `typeorm` ^1, `drizzle-orm` ^0.45. The Hono adapter has no peer dependency. It is verified with `hono` on `@hono/node-server`.
 - Prebuilt native binary: version 0.1.0 ships one for linux-x64-gnu with glibc 2.34 or newer only. On any other OS or CPU, with musl, or with an older glibc, the package installs but cannot load, so build it from source.
 
-Build from source (needs a Rust toolchain, 1.89 or newer, and Node.js with npm). Run it from a clone of the repository:
+To build from source instead, for example on a platform without the prebuilt binary, you need a Rust toolchain (1.89 or newer) and Node.js with npm. Run this from a clone of the repository:
 
 ```sh
 cd bindings/node
@@ -205,7 +203,7 @@ The server layer decrypts encrypted requests, shows the application the plaintex
 
 The raw request stream is spent, so stream consumers do not work with encrypted requests: reading `req` as a stream yields no data, and `end` listeners added later never fire. Use `req.body` (JSON, text or binary bodies). multer and busboy do not work. A raw body sent next to a header-form request is discarded.
 
-Once 0.1.0 is published, install what the example needs with `npm install xwing-hpke express`.
+Install what the example needs with `npm install xwing-hpke express`.
 
 This program starts a server and calls it with the client from the HTTP client section below. It stops by itself.
 
@@ -252,7 +250,7 @@ try {
 
 ### Fastify
 
-Once 0.1.0 is published, install what the example needs with `npm install xwing-hpke fastify`.
+Install what the example needs with `npm install xwing-hpke fastify`.
 
 Register the plugin on the root instance before the routes. The bound target is `request.originalUrl`, so `rewriteUrl` does not break it. Fastify's own parsers see the inner content type. Fastify with `http2: true` is refused at registration (HTTP/1.1 only).
 
@@ -289,7 +287,7 @@ try {
 
 `withXWingHPKE(handler, options)` from `xwing-hpke/fetch` wraps any `(Request, ...rest) => Response` handler. It is verified with Hono on `@hono/node-server`. Next.js and Bun are not verified in 0.1.0.
 
-Once 0.1.0 is published, install what the example needs with `npm install xwing-hpke hono @hono/node-server`.
+Install what the example needs with `npm install xwing-hpke hono @hono/node-server`.
 
 Extra arguments (Hono's `env`) are passed on. Under `@hono/node-server` the target is the raw URL from `env.incoming.url`, as the client sent it. Elsewhere the runtime only exposes the normalised URL (dot-segments resolved, `/a?` shortened to `/a`). Pass `target: (request, env) => string` if your runtime has the raw one. Streaming responses (`streamSSE`, `stream()`) are buffered and sealed as one response.
 
@@ -434,7 +432,7 @@ TypeORM and Drizzle adapters encrypt a column on write and decrypt it on read. `
 
 ### TypeORM
 
-`encryptedTransformer({ keyring, aad, mode })` from `xwing-hpke/typeorm` is a column `transformer`. The example uses `EntitySchema`, so it needs no decorators. It runs on sql.js (SQLite in memory). Once 0.1.0 is published, install what it needs with `npm install xwing-hpke typeorm reflect-metadata sql.js`.
+`encryptedTransformer({ keyring, aad, mode })` from `xwing-hpke/typeorm` is a column `transformer`. The example uses `EntitySchema`, so it needs no decorators. It runs on sql.js (SQLite in memory). Install what it needs with `npm install xwing-hpke typeorm reflect-metadata sql.js`.
 
 <!-- check: run -->
 ```js
@@ -487,7 +485,7 @@ try {
 
 ### Drizzle
 
-`encryptedText(name, options)`, `encryptedBytes(name, options)` and `encryptedJson(name, options)` from `xwing-hpke/drizzle` define the columns. `options` is `{ keyring, aad }`, and `aad` is required. This example runs on sql.js, as the end-to-end tests do. Once 0.1.0 is published, install what it needs with `npm install xwing-hpke drizzle-orm sql.js`.
+`encryptedText(name, options)`, `encryptedBytes(name, options)` and `encryptedJson(name, options)` from `xwing-hpke/drizzle` define the columns. `options` is `{ keyring, aad }`, and `aad` is required. This example runs on sql.js, as the end-to-end tests do. Install what it needs with `npm install xwing-hpke drizzle-orm sql.js`.
 
 <!-- check: run -->
 ```js

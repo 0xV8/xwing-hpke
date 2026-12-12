@@ -22,6 +22,7 @@ Gem::Specification.new do |spec|
   spec.metadata["rubygems_mfa_required"] = "true"
   spec.metadata["source_code_uri"] = "https://github.com/0xV8/xwing-hpke"
   spec.metadata["changelog_uri"] = "https://github.com/0xV8/xwing-hpke/blob/main/docs/releases/CHANGELOG.md"
+  spec.metadata["documentation_uri"] = "https://github.com/0xV8/xwing-hpke/blob/main/bindings/ruby/README.md"
   spec.metadata["bug_tracker_uri"] = "https://github.com/0xV8/xwing-hpke/issues"
 
   spec.files = Dir.chdir(__dir__) do

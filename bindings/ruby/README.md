@@ -4,7 +4,7 @@ Post-quantum encryption for Ruby. xwing-hpke uses X-Wing, which combines X25519 
 
 All cryptography and every byte format live in one Rust core, and this gem only moves bytes and applies the core's policies. Ruby 3.3 or newer.
 
-**Status:** version 0.1.0 is not yet published to RubyGems. Until it is, build the gem from the repository: see [Install](https://github.com/0xV8/xwing-hpke/blob/main/bindings/ruby/README.md#install) for the command. Do not install a gem of this name from RubyGems until the release is announced in the [repository](https://github.com/0xV8/xwing-hpke).
+This package is part of xwing-hpke. The source code, the full documentation and the issue tracker are on GitHub at https://github.com/0xV8/xwing-hpke, and this README is also at https://github.com/0xV8/xwing-hpke/blob/main/bindings/ruby/README.md. Report security problems privately through https://github.com/0xV8/xwing-hpke/security/advisories/new, not in a public issue.
 
 ## Features
 
@@ -18,18 +18,17 @@ All cryptography and every byte format live in one Rust core, and this gem only 
 
 ## Install
 
-To build from source, build and install the gem from a clone of the repository:
+Install the gem from RubyGems. It compiles the native extension on install:
 
 ```sh
-cd bindings/ruby
-gem build xwing-hpke.gemspec --output xwing-hpke.gem
-gem install --no-document xwing-hpke.gem        # compiles the native extension
+gem install xwing-hpke
 ```
 
-Once 0.1.0 is published, this will be:
+With Bundler, add the gem to your Gemfile and run `bundle install`:
 
-```sh
-gem install xwing-hpke        # compiles the native extension on install
+<!-- check: syntax -->
+```ruby
+gem "xwing-hpke"
 ```
 
 Requirements:
@@ -38,6 +37,14 @@ Requirements:
 - No prebuilt native binary is published. The gem ships source and compiles on install, so you need a Rust toolchain (1.89 or newer) and libclang, which rb-sys uses to generate the Ruby bindings.
 - If the C compiler's headers are not found, set `BINDGEN_EXTRA_CLANG_ARGS` and `LIBCLANG_PATH`. [CONTRIBUTING](https://github.com/0xV8/xwing-hpke/blob/main/CONTRIBUTING.md#development-environment) describes the development environment.
 - The gem ships a standalone crate (the core vendored from `cargo package`, a lockfile and concrete manifest fields), so it builds outside the repository.
+
+To build from source instead, build and install the gem from a clone of the repository:
+
+```sh
+cd bindings/ruby
+gem build xwing-hpke.gemspec --output xwing-hpke.gem
+gem install --no-document xwing-hpke.gem        # compiles the native extension
+```
 
 Load it with either name:
 
@@ -200,7 +207,7 @@ puts "ok"
 
 ### Server: Rack, Rails and Sinatra
 
-Once 0.1.0 is published, install what the server examples need:
+Install what the server examples need:
 
 ```sh
 gem install xwing-hpke puma        # puma is only needed to run the examples below
@@ -348,7 +355,7 @@ Requests are bound to the target the client sent. The middleware uses the raw `R
 
 ## ActiveRecord
 
-Once 0.1.0 is published, install what the example needs:
+Install what the example needs:
 
 ```sh
 gem install xwing-hpke activerecord sqlite3

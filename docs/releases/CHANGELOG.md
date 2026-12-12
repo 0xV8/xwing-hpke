@@ -4,15 +4,15 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## Unreleased
 
-## 0.1.0 - unreleased
+## 0.1.0 - 2026-12-13
 
-Initial release, named `xwing-hpke` on every platform ([Contract 08](../contracts/08-naming.md)). The date is set when the release is tagged. Release links are added with the first public repository URL.
+Initial release, named `xwing-hpke` on every platform ([Contract 08](../contracts/08-naming.md)). 0.1.0 was published to crates.io (`xwing-hpke` and `xwing-hpke-cli`), npm and RubyGems on 2026-12-13. The Python package (PyPI) is not yet published.
 
 ### Added
 
 - **Core and suite.** The Rust core `xwing-hpke`: X-Wing (X25519 + ML-KEM-768) inside HPKE (RFC 9180) with ChaCha20-Poly1305, `seal`/`open` with associated data and context binding, compact symmetric data keys for database fields, a rotation-aware keyring, and armored text encoding. The bytes are specified in [Contract 00](../contracts/00-wire-format.md), with shared test vectors in `test-vectors/v1.json`.
 - **CLI.** The `xwing-hpke` command (`xwing-hpke-cli`) with `keygen`, `public-key`, `key-id`, `data-key`, `seal`, `open` and `inspect` commands. Keys are never accepted as command-line arguments.
-- **Python binding** (`xwing-hpke` on PyPI, abi3, Python 3.11 and later) with adapters for SQLAlchemy, Django, ASGI (FastAPI and Starlette), WSGI (Flask and Django) and an httpx client transport. See the [Python README](../../bindings/python/README.md).
+- **Python binding** (`xwing-hpke` for PyPI, not yet published, abi3, Python 3.11 and later) with adapters for SQLAlchemy, Django, ASGI (FastAPI and Starlette), WSGI (Flask and Django) and an httpx client transport. See the [Python README](../../bindings/python/README.md).
 - **Node.js binding** (`xwing-hpke` on npm) with adapters for Express, Fastify, Fetch-API handlers (verified with Hono on `@hono/node-server`; Next.js and Bun are not verified in v0.1.0), a fetch client, TypeORM and Drizzle. See the [Node README](../../bindings/node/README.md).
 - **Ruby binding** (`xwing-hpke` gem) with ActiveRecord (`pq_encrypts`), Rack (Rails and Sinatra) and Net::HTTP client adapters. See the [Ruby README](../../bindings/ruby/README.md).
 - **HTTP protocol.** End-to-end encrypted requests and responses with replay protection, bound to the method and target, implemented by the framework adapters above ([Contract 02](../contracts/02-bindings.md)).
