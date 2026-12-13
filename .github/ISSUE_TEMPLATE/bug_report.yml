@@ -1,0 +1,62 @@
+name: Bug report
+description: Something does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Never paste secret keys, or real ciphertexts of sensitive data, into this form.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Affected package
+      options:
+        - Rust crate
+        - CLI
+        - Python
+        - Node.js
+        - Ruby
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and OS
+      description: Language runtime version, operating system and CPU architecture.
+      placeholder: "Python 3.13, Ubuntu 24.04 x86_64"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A minimal example, using test keys and dummy data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the full error message or output.
+    validations:
+      required: true
+  - type: checkboxes
+    id: not-security
+    attributes:
+      label: Confirmation
+      options:
+        - label: This is not a security vulnerability (those go to private vulnerability reporting).
+          required: true

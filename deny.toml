@@ -9,7 +9,7 @@ allow = [
     "ISC",
     "Unicode-3.0",
     # the workspace's own crates (clarified below)
-    "LicenseRef-xwing-hpke-1.0",
+    "LicenseRef-xwing-hpke-1.1",
 ]
 
 # MPL-2.0 (file-level copyleft) is allowed for the unmodified hpke-rs crates only.
@@ -30,33 +30,33 @@ allow = ["MPL-2.0"]
 name = "target-lexicon"
 allow = ["Apache-2.0 WITH LLVM-exception"]
 
-# The workspace's own crates ship under the custom xwing-hpke License 1.0 (the root LICENSE
+# The workspace's own crates ship under the custom xwing-hpke License 1.1 (the root LICENSE
 # file, source-available). Each is clarified against that file by hash, so a change to the
 # license text makes this check fail until the hash below is updated deliberately.
 [[licenses.clarify]]
 name = "xwing-hpke"
-expression = "LicenseRef-xwing-hpke-1.0"
-license-files = [{ path = "../../LICENSE", hash = 0x5475b13f }]
+expression = "LicenseRef-xwing-hpke-1.1"
+license-files = [{ path = "../../LICENSE", hash = 0x5ce217f6 }]
 
 [[licenses.clarify]]
 name = "xwing-hpke-cli"
-expression = "LicenseRef-xwing-hpke-1.0"
-license-files = [{ path = "../../LICENSE", hash = 0x5475b13f }]
+expression = "LicenseRef-xwing-hpke-1.1"
+license-files = [{ path = "../../LICENSE", hash = 0x5ce217f6 }]
 
 [[licenses.clarify]]
 name = "xwing-hpke-python"
-expression = "LicenseRef-xwing-hpke-1.0"
-license-files = [{ path = "../../LICENSE", hash = 0x5475b13f }]
+expression = "LicenseRef-xwing-hpke-1.1"
+license-files = [{ path = "../../LICENSE", hash = 0x5ce217f6 }]
 
 [[licenses.clarify]]
 name = "xwing-hpke-node"
-expression = "LicenseRef-xwing-hpke-1.0"
-license-files = [{ path = "../../LICENSE", hash = 0x5475b13f }]
+expression = "LicenseRef-xwing-hpke-1.1"
+license-files = [{ path = "../../LICENSE", hash = 0x5ce217f6 }]
 
 [[licenses.clarify]]
 name = "xwing-hpke-ruby"
-expression = "LicenseRef-xwing-hpke-1.0"
-license-files = [{ path = "../../../../LICENSE", hash = 0x5475b13f }]
+expression = "LicenseRef-xwing-hpke-1.1"
+license-files = [{ path = "../../../../LICENSE", hash = 0x5ce217f6 }]
 
 [bans]
 multiple-versions = "warn"

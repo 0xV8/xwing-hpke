@@ -77,13 +77,14 @@ docs/architecture|contracts|research|releases|archive
 
 ## Licensing
 
-- xwing-hpke ships under the **xwing-hpke License 1.0**, the root `LICENSE` file. It is source-available, not open source.
+- xwing-hpke ships under the **xwing-hpke License 1.1**, the root `LICENSE` file. It is source-available, not open source.
   - Anyone may use it free of charge, including commercially. That covers installing it, bundling it into applications and images, redistributing unmodified copies, and compiling or linking against it.
   - Modifying it, or distributing a modified version, requires written permission from the copyright holder (Vipin).
+  - Contributions are welcome under section 5 of the license. Forking and changing the code to send a pull request is allowed; other modification and distributing modified versions still need permission.
 - Docs and package descriptions say "source-available". They never say "open source".
 - `LICENSE` is the single source of truth. Every package carries a copy produced at build or pack time; no copies are committed under `bindings/`. Package metadata:
   - Cargo: `license-file = "LICENSE"` (inherited from the workspace).
-  - Python: `license = "LicenseRef-xwing-hpke-1.0"` plus the license file, classifier `License :: Other/Proprietary License`.
+  - Python: `license = "LicenseRef-xwing-hpke-1.1"` plus the license file, classifier `License :: Other/Proprietary License`.
   - npm: `"license": "SEE LICENSE IN LICENSE"`.
-  - Ruby: `spec.license = "LicenseRef-xwing-hpke-1.0"`.
+  - Ruby: `spec.license = "LicenseRef-xwing-hpke-1.1"`.
 - Third-party notices: the MIT and Apache-2.0 dependencies require their notices to travel with binaries. The release stage generates `THIRD_PARTY_NOTICES` and includes it in the wheel, the sdist, the npm package and the gem. The crates are exempt: they ship source only.

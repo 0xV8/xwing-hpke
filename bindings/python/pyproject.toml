@@ -7,7 +7,7 @@ name = "xwing-hpke"
 description = "Post-quantum hybrid encryption for Python: X-Wing (X25519 + ML-KEM-768) in HPKE (RFC 9180), with SQLAlchemy, Django, FastAPI, Flask and httpx adapters. Source-available."
 readme = "README.md"
 requires-python = ">=3.11"
-license = "LicenseRef-xwing-hpke-1.0"
+license = "LicenseRef-xwing-hpke-1.1"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES"]
 authors = [{ name = "Vipin" }]
 keywords = [

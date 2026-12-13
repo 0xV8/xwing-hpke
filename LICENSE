@@ -1,10 +1,11 @@
-xwing-hpke License 1.0
+xwing-hpke License 1.1
 
 Copyright (c) 2026 Vipin. All rights reserved.
 
 This is a source-available license. It is not an open-source license: it
 lets everyone use the Software free of charge, but changing the Software
-requires the Licensor's permission.
+requires the Licensor's permission, except to prepare contributions as
+section 4 allows.
 
 1. Definitions
 
@@ -21,6 +22,14 @@ requires the Licensor's permission.
 
    "Modify" means to change, adapt, translate, patch, fork or otherwise
    create a derivative work of the Software itself.
+
+   "Official Repository" means https://github.com/0xV8/xwing-hpke, or
+   another location the Licensor names there.
+
+   "Contribution" means any work You submit to the Licensor for inclusion
+   in the Software, through the Official Repository or otherwise: code,
+   documentation, tests or other material, for example a pull request, a
+   patch or a suggested change.
 
 2. Free use
 
@@ -52,15 +61,57 @@ requires the Licensor's permission.
 4. Modification requires permission
 
    You may not Modify the Software, or distribute a Modified version of it,
-   without the Licensor's prior written permission. Permission may be
-   granted, conditioned or refused at the Licensor's discretion, and covers
-   only what it states in writing.
+   without the Licensor's prior written permission, except as follows.
+
+   Without asking, You may fork the Official Repository and Modify the
+   Software, but only to prepare, test, discuss and submit Contributions to
+   the Licensor. Keeping such a fork and its branches publicly visible on
+   the hosting service of the Official Repository is permitted for that
+   purpose. This permission is personal to You. It gives no one else any
+   right to use, install or redistribute the Modified version, and it does
+   not allow publishing releases, packages or build artifacts of it, or
+   inviting others to use it.
+
+   Any other use or distribution of a Modified version still needs the
+   Licensor's prior written permission. That includes publishing it to a
+   package registry, shipping it in a product and offering it as a service.
+   Permission may be granted, conditioned or refused at the Licensor's
+   discretion, and covers only what it states in writing.
 
 5. Contributions
 
-   Contributions (for example pull requests or patches) are accepted only
-   with the Licensor's permission and under a separate written contributor
-   agreement.
+   By submitting a Contribution, You:
+
+   (a) certify the Developer Certificate of Origin 1.1
+       (https://developercertificate.org/) for it, reading every license
+       the DCO refers to as this license together with the licenses You
+       grant in this section, shown by a "Signed-off-by:" line with Your
+       real name and email in each commit;
+
+   (b) grant the Licensor a perpetual, worldwide, non-exclusive,
+       royalty-free, irrevocable license to use, reproduce, modify, prepare
+       derivative works of, display, perform, sublicense and distribute the
+       Contribution, and to license it under any terms, including this
+       license and later versions of it;
+
+   (c) grant the Licensor, and everyone who receives the Software under
+       this license, a perpetual, worldwide, non-exclusive, royalty-free
+       patent license, irrevocable except as stated in this paragraph,
+       under the patent claims You can license that are necessarily
+       infringed by the Contribution, alone or combined with the Software,
+       to make, have made, use, sell, offer for sale, import and otherwise
+       transfer the Contribution and the Software that includes it. If
+       anyone brings a patent claim alleging that the Contribution or the
+       Software infringes a patent, the patent licenses granted to them
+       under this paragraph end immediately;
+
+   (d) confirm that You have the right to grant these licenses. If an
+       employer or anyone else has rights in the Contribution, You have
+       their permission; and
+
+   (e) keep Your copyright in the Contribution.
+
+   The Licensor need not accept, use or credit any Contribution.
 
 6. Third-party components
 

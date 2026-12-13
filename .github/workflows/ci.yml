@@ -1,0 +1,317 @@
+# Continuous integration: every gate of the quality contract, on every pull request.
+# Each job builds what it needs itself. Job names equal job ids; they are the required status checks.
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_BUILD_JOBS: "4"
+  CARGO_TERM_COLOR: always
+  # Pinned exactly: scripts/third-party-notices.py --check compares `rustc -V` with the toolchain
+  # the vendored standard-library notice was made for, and release artifacts are built with it.
+  RUST_TOOLCHAIN: "1.99.0"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  policy:
+    name: policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository (full history)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Rust (cargo metadata and rustc are read by the notices check)
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - name: Attribution check (files, paths, commit messages, authorship)
+        run: scripts/check-attribution.sh
+      - name: Developer Certificate of Origin sign-off (pull requests only)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/check-dco.py "$BASE_SHA" "$HEAD_SHA"
+      - name: Third-party notices are current
+        run: python3 scripts/third-party-notices.py --check
+      - name: Versions agree everywhere
+        run: scripts/check-versions.sh
+
+  rust:
+    name: rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: clippy, rustfmt, llvm-tools-preview
+      - name: Install cargo-llvm-cov and cargo-deny
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: cargo-llvm-cov,cargo-deny
+      - name: Cache Rust build output
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.event_name != 'pull_request' }}
+      - name: R1 fmt
+        run: cargo fmt --all --check
+      - name: R2 clippy
+        run: cargo clippy -p xwing-hpke -p xwing-hpke-cli --all-targets -- -D warnings
+      - name: R3 test
+        run: cargo test -p xwing-hpke -p xwing-hpke-cli
+      - name: R4 coverage (100% lines)
+        run: cargo llvm-cov -p xwing-hpke -p xwing-hpke-cli --fail-under-lines 100
+      - name: R5 deny
+        run: cargo deny check
+      - name: R6 package (dry run, no publish)
+        run: cargo package -p xwing-hpke --allow-dirty
+
+  python:
+    name: python
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: bindings/python
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: clippy, rustfmt, llvm-tools-preview
+      - name: Install cargo-llvm-cov
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: cargo-llvm-cov
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Cache Rust build output
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.event_name != 'pull_request' }}
+      - name: Create the development venv (Python 3.13, dev dependency group, maturin)
+        run: |
+          uv venv --seed --python 3.13 .venv
+          VIRTUAL_ENV="$PWD/.venv" uv pip install --group dev maturin
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          echo "VIRTUAL_ENV=$PWD/.venv" >> "$GITHUB_ENV"
+      - name: P1 clippy
+        run: cargo clippy -p xwing-hpke-python -- -D warnings
+      - name: P2 ruff check
+        run: ruff check
+      - name: P3 ruff format
+        run: ruff format --check
+      - name: P4 mypy
+        run: mypy --strict python/xwing_hpke
+      - name: Build the extension into the venv (for the tests)
+        run: maturin develop
+      - name: P5 pytest with 100% line and branch coverage
+        run: pytest --cov=xwing_hpke --cov-branch --cov-fail-under=100
+      - name: P6 release wheel (remapped and path-checked)
+        run: scripts/build-release.sh
+      - name: P7 install the wheel and the sdist outside the repository
+        run: scripts/gate-package.sh
+      - name: Glue coverage (100% lines)
+        working-directory: .
+        run: scripts/glue-coverage.sh python
+
+  node:
+    name: node
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: bindings/node
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: clippy, rustfmt, llvm-tools-preview
+      - name: Install cargo-llvm-cov
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: cargo-llvm-cov
+      - name: Install Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+      - name: Cache Rust build output
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.event_name != 'pull_request' }}
+      - name: Install npm dependencies from the lockfile
+        run: npm ci
+      - name: Build the debug native addon (generates native-binding.d.ts for typecheck, and is what the tests load)
+        run: npm run build:native:debug
+      - name: N1 clippy
+        run: cargo clippy -p xwing-hpke-node -- -D warnings
+      - name: N2 typecheck
+        run: npm run typecheck
+      - name: N3 lint
+        run: npm run lint
+      - name: N4 vitest with 100% coverage thresholds
+        run: npx vitest run --coverage
+      - name: N5 release native addon (remapped)
+        run: npm run build:native
+      - name: N6 npm pack dry run
+        run: npm pack --dry-run
+      - name: N7 install the tarball outside the repository
+        run: npm run gate:pack
+      - name: Glue coverage (100% lines)
+        working-directory: .
+        run: scripts/glue-coverage.sh node
+
+  ruby:
+    name: ruby
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: bindings/ruby
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          components: clippy, rustfmt, llvm-tools-preview
+      - name: Install cargo-llvm-cov
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: cargo-llvm-cov
+      - name: Install Ruby
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "4.0"
+      - name: Cache Rust build output
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.event_name != 'pull_request' }}
+      - name: Provide libclang for rb-sys (bindgen)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libclang-dev
+          libdir=$(find /usr/lib -maxdepth 3 -name 'libclang*.so*' ! -name 'libclang-cpp*' -path '/usr/lib/llvm-*/lib/*' -printf '%h\n' | sort -uV | tail -n 1)
+          echo "LIBCLANG_PATH=$libdir" >> "$GITHUB_ENV"
+          gcc_inc=$(find /usr/lib/gcc/x86_64-linux-gnu -maxdepth 2 -name include -type d | sort -V | tail -n 1)
+          echo "BINDGEN_EXTRA_CLANG_ARGS=-I$gcc_inc" >> "$GITHUB_ENV"
+      - name: Install gems into vendor/bundle (the path gem_gate.sh reads)
+        run: |
+          bundle config set --local path vendor/bundle
+          bundle install --jobs 4
+      - name: B1 clippy
+        run: cargo clippy -p xwing-hpke-ruby -- -D warnings
+      - name: B2 rubocop
+        run: bundle exec rubocop
+      - name: B3 rake test (100% line and branch coverage)
+        run: bundle exec rake test
+      - name: B4 build the gem and install it outside the repository
+        run: scripts/gem_gate.sh
+      - name: Glue coverage (100% lines)
+        working-directory: .
+        run: scripts/glue-coverage.sh ruby
+
+  e2e:
+    name: e2e
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+      - name: Install Ruby
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "4.0"
+      - name: Cache Rust build output
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.event_name != 'pull_request' }}
+      - name: Provide libclang for rb-sys (bindgen)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libclang-dev
+          libdir=$(find /usr/lib -maxdepth 3 -name 'libclang*.so*' ! -name 'libclang-cpp*' -path '/usr/lib/llvm-*/lib/*' -printf '%h\n' | sort -uV | tail -n 1)
+          echo "LIBCLANG_PATH=$libdir" >> "$GITHUB_ENV"
+          gcc_inc=$(find /usr/lib/gcc/x86_64-linux-gnu -maxdepth 2 -name include -type d | sort -V | tail -n 1)
+          echo "BINDGEN_EXTRA_CLANG_ARGS=-I$gcc_inc" >> "$GITHUB_ENV"
+      - name: Install maturin (e2e builds the Python wheel with it)
+        run: |
+          uv tool install "maturin>=1.9,<2"
+          uv tool dir --bin >> "$GITHUB_PATH"
+      - name: Install the Node build tooling (e2e builds the npm tarball with it)
+        working-directory: bindings/node
+        run: npm ci
+      - name: End-to-end run (installed packages, real frameworks, every language pair)
+        run: e2e/run.sh
+      - name: End-to-end report
+        if: always() && hashFiles('e2e/.artifacts/report.md') != ''
+        run: cat e2e/.artifacts/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: README examples run against the installed packages
+        run: python3 scripts/check-readme-examples.py
+      - name: Script unit tests (the README checker tests need the e2e installs)
+        run: python3 -m unittest discover -s scripts/tests
+      - name: Python README renders on PyPI
+        run: |
+          uv venv --python 3.13 "$RUNNER_TEMP/readme-renderer"
+          uv pip install --python "$RUNNER_TEMP/readme-renderer/bin/python" "readme_renderer[md]"
+          "$RUNNER_TEMP/readme-renderer/bin/python" -m readme_renderer bindings/python/README.md -o /dev/null
+      - name: No local paths in the public READMEs and changelog
+        run: >-
+          scripts/check-no-local-paths.sh README.md bindings/python/README.md bindings/node/README.md
+          bindings/ruby/README.md scripts/check-readme-examples.py scripts/tests/test_check_readme_examples.py
+          docs/releases/CHANGELOG.md
+      - name: Package READMEs carry no status wording
+        run: >-
+          ! grep -n -i -e '\*\*Status:\*\*' -e 'once 0.1.0 is published' -e '\byet\b'
+          bindings/python/README.md bindings/node/README.md bindings/ruby/README.md

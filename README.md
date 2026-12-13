@@ -40,11 +40,16 @@ gem install xwing-hpke      # Ruby (RubyGems), then: require "xwing_hpke"
 - [Changelog](docs/releases/CHANGELOG.md)
 - [Shared test vectors](test-vectors/): the interoperability reference
 
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and follow the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
+
 ## License
 
-xwing-hpke is **source-available** under the [xwing-hpke License 1.0](LICENSE).
+xwing-hpke is **source-available** under the [xwing-hpke License 1.1](LICENSE).
 
 - **Free for everyone, including commercial use.** You can install it, use it, bundle it into your applications and redistribute unmodified copies.
 - **Modification needs permission.** Modifying the library or distributing a modified version requires prior written permission from the copyright holder (Vipin).
+- **Contributions are welcome** under section 5 of the license. You may fork the repository and change the code to send a pull request; any other modification, and distributing modified versions, still needs permission. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Copyright (c) 2026 Vipin.

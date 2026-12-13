@@ -17,7 +17,7 @@ Gem::Specification.new do |spec|
                      "X25519 with ML-KEM-768 (formerly Kyber), inside HPKE (RFC 9180). Includes a Rack middleware " \
                      "(works with Rails and Sinatra), a Net::HTTP client and an ActiveRecord attribute type."
   spec.homepage = "https://github.com/0xV8/xwing-hpke"
-  spec.license = "LicenseRef-xwing-hpke-1.0"
+  spec.license = "LicenseRef-xwing-hpke-1.1"
   spec.required_ruby_version = ">= 3.3"
   spec.metadata["rubygems_mfa_required"] = "true"
   spec.metadata["source_code_uri"] = "https://github.com/0xV8/xwing-hpke"

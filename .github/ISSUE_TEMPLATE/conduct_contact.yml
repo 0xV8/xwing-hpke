@@ -1,0 +1,15 @@
+name: Code of conduct contact
+description: Ask the maintainer for a private way to report a conduct concern
+title: "Code of conduct: private contact requested"
+labels: ["conduct"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit this form as it is. Do not describe the incident here; the maintainer will reply with a private way to send details.
+  - type: textarea
+    id: leave-empty
+    attributes:
+      label: Leave this empty
+    validations:
+      required: false

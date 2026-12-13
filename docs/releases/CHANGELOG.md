@@ -4,6 +4,14 @@ All notable changes are recorded here. The format follows [Keep a Changelog](htt
 
 ## Unreleased
 
+### Added
+
+- **License 1.1 with contribution terms.** You may now fork the repository and modify the code to submit contributions without asking. Contributions need a DCO sign-off and are licensed to the Licensor under section 5. Other modification and distributing modified versions still need written permission. The packages already published stay under license 1.0.
+- **CI on pull requests.** A workflow runs the policy, Rust, Python, Node.js, Ruby and end-to-end checks on every pull request and on pushes to `main`, including a sign-off check on each commit.
+- **Issue forms** for bug reports and feature requests, and a **pull request template**. A conduct-contact form lets people ask for a private channel without giving details.
+- **Code of Conduct** in `.github/CODE_OF_CONDUCT.md`.
+- A rewritten [CONTRIBUTING.md](../../CONTRIBUTING.md) for outside contributors.
+
 ## 0.1.0 - 2026-12-13
 
 Initial release, named `xwing-hpke` on every platform. 0.1.0 was published to crates.io (`xwing-hpke` and `xwing-hpke-cli`), PyPI, npm and RubyGems on 2026-12-13.

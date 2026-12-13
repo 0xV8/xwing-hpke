@@ -455,10 +455,11 @@ Every binding is byte-compatible, because all of them run the same Rust core and
 
 ## License
 
-xwing-hpke is source-available under the [xwing-hpke License 1.0](https://github.com/0xV8/xwing-hpke/blob/main/LICENSE).
+xwing-hpke is source-available under the [xwing-hpke License 1.1](https://github.com/0xV8/xwing-hpke/blob/main/LICENSE).
 
 - Free for everyone, including commercial use. You can install it, use it, bundle it into your applications and redistribute unmodified copies.
 - Modification needs permission. Modifying the library or distributing a modified version requires prior written permission from the copyright holder (Vipin).
+- Contributions are welcome under section 5 of the license. Forking and changing the code to send a pull request is allowed; other modification and distributing modified versions still need permission. See [CONTRIBUTING.md](https://github.com/0xV8/xwing-hpke/blob/main/CONTRIBUTING.md).
 
 Copyright (c) 2026 Vipin.
 
