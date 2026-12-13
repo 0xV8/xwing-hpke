@@ -1,3 +1,4 @@
+import net from "node:net";
 import { describe, expect, it } from "vitest";
 import native from "../native.cjs";
 import * as drizzleAdapter from "../ts/src/drizzle.js";
@@ -8,7 +9,7 @@ import { Guard } from "../ts/src/guard.js";
 import { sealRequest } from "../ts/src/http.js";
 import { DataKey, ERROR_CODES, inspect, Keyring, PublicKey, SecretKey } from "../ts/src/index.js";
 import { constants } from "../ts/src/internal.js";
-import { guardResponse, guardSocket } from "../ts/src/raw.js";
+import { CLOSE_AFTER_REFUSAL_MS, guardResponse, guardSocket } from "../ts/src/raw.js";
 import * as typeormAdapter from "../ts/src/typeorm.js";
 import { expectCode, expectNativeCode } from "./helpers.js";
 
@@ -297,6 +298,49 @@ describe("guards on real objects", () => {
     expect(socket.write("late")).toBe(false);
     expect(Object.hasOwn(socket, "end")).toBe(true);
   });
+
+  it("guardSocket closes a refused socket that has no writableLength once the timer fires, and tolerates one with no destroy", async () => {
+    const destroyed: string[] = [];
+    const closable = { write: () => true, destroy: () => destroyed.push("destroy") };
+    const bare = { write: () => true };
+    guardSocket(closable, () => undefined);
+    guardSocket(bare, () => undefined);
+    expect(closable.write()).toBe(false);
+    expect(bare.write()).toBe(false);
+    expect(destroyed).toEqual([]);
+    await new Promise((resolve) => setTimeout(resolve, CLOSE_AFTER_REFUSAL_MS * 2 + 100));
+    expect(destroyed.length).toBeGreaterThanOrEqual(1);
+    expect(bare.write()).toBe(false);
+  });
+
+  it("guardSocket waits for already allowed buffered data to drain before it closes a refused socket", async () => {
+    const accepted: net.Socket[] = [];
+    const server = net.createServer((peer) => {
+      peer.pause();
+      accepted.push(peer);
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const { port } = server.address() as net.AddressInfo;
+    const client = net.connect(port, "127.0.0.1");
+    try {
+      await new Promise<void>((resolve) => client.once("connect", resolve));
+      const closed = new Promise<void>((resolve) => client.once("close", () => resolve()));
+      const allow = guardSocket(client, () => undefined);
+      allow(() => client.write(Buffer.alloc(64 * 1024 * 1024)));
+      expect(client.writableLength).toBeGreaterThan(0);
+      expect(client.write("refused")).toBe(false);
+      await new Promise((resolve) => setTimeout(resolve, CLOSE_AFTER_REFUSAL_MS * 3 + 100));
+      expect(client.destroyed).toBe(false);
+      expect(client.writableLength).toBeGreaterThan(0);
+      for (const peer of accepted) peer.resume();
+      await closed;
+      expect(client.destroyed).toBe(true);
+    } finally {
+      client.destroy();
+      for (const peer of accepted) peer.destroy();
+      await new Promise((resolve) => server.close(resolve));
+    }
+  }, 30_000);
 
   it("guardSocket on no socket does nothing", () => {
     for (const none of [null, undefined, 5]) expect(guardSocket(none, () => undefined)(() => 7)).toBe(7);
